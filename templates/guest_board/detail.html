@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+  <div class="card-wrap card-body-pad">
+    <div class="page-header">
+      <h2>{{ post.title }}</h2>
+      <p class="article-meta">작성자: {{ post.author_name|default:"익명" }} · {{ post.created_at|date:"Y-m-d H:i" }}</p>
+    </div>
+    <div class="article-body">
+      {{ post.content|linebreaks }}
+    </div>
+    <div class="article-actions">
+      <a href="{% url 'guest_board:list' %}" class="btn btn-outline-secondary">목록</a>
+      <a href="{% url 'guest_board:edit' post.pk %}" class="btn btn-outline-primary">수정</a>
+      <a href="{% url 'guest_board:delete' post.pk %}" class="btn btn-outline-danger">삭제</a>
+    </div>
+  </div>
+{% endblock %}

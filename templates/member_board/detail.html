@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+  <div class="card-wrap card-body-pad">
+    <div class="page-header">
+      <h2>{{ post.title }}</h2>
+      <p class="article-meta">작성자: {{ post.author.username }} · {{ post.created_at|date:"Y-m-d H:i" }}</p>
+    </div>
+    <div class="article-body">
+      {{ post.content|linebreaks }}
+    </div>
+    {% if post.attachment %}
+      <p class="mb-0">
+        첨부파일: <a href="{{ post.attachment.url }}" download class="text-decoration-none">{{ post.attachment.name }}</a>
+      </p>
+    {% endif %}
+    <div class="article-actions">
+      <a href="{% url 'member_board:list' %}" class="btn btn-outline-secondary">목록</a>
+      {% if post.author == user %}
+        <a href="{% url 'member_board:edit' post.pk %}" class="btn btn-outline-primary">수정</a>
+        <a href="{% url 'member_board:delete' post.pk %}" class="btn btn-outline-danger">삭제</a>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

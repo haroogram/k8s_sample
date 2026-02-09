@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <div class="page-header mb-4">
+    <h2>{{ title }}</h2>
+  </div>
+  <div class="card-wrap card-body-pad">
+    <form method="post" class="form-wrap">
+      {% csrf_token %}
+      {{ form.as_p }}
+      {% if auth_form %}
+        {{ auth_form.as_p }}
+      {% endif %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">저장</button>
+        <a href="{% url 'guest_board:list' %}" class="btn btn-outline-secondary">취소</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
