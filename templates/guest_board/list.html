@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}비회원 게시판{% endblock %}
+{% block content %}
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-start gap-2">
+    <div>
+      <h2>비회원 게시판</h2>
+      <p class="page-desc">비로그인 상태에서도 글을 쓸 수 있습니다.</p>
+    </div>
+    <a href="{% url 'guest_board:create' %}" class="btn btn-primary">글쓰기</a>
+  </div>
+  <div class="table-wrap">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>번호</th>
+          <th>제목</th>
+          <th>작성자</th>
+          <th>작성일</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for post in posts %}
+          <tr>
+            <td>{{ post.pk }}</td>
+            <td><a href="{% url 'guest_board:detail' post.pk %}">{{ post.title }}</a></td>
+            <td>{{ post.author_name|default:"-" }}</td>
+            <td>{{ post.created_at|date:"Y-m-d H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="empty-cell">글이 없습니다.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj %}
+    <nav>
+      <ul class="pagination">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">이전</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">다음</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}
